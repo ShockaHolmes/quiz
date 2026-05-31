@@ -1,0 +1,16 @@
+{% extends "quiz/base.html" %}
+{% block title %}Start Level {{ level }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:480px;margin:2rem auto;text-align:center;">
+  <h2 style="color:#cba6f7;margin-bottom:.75rem;">Level {{ level }}</h2>
+  <p style="color:#a6adc8;margin-bottom:1.5rem;">
+    You'll be asked <strong>7 random Python questions</strong> from this level.<br>
+    Score 60 % or higher to unlock the next level.
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary" style="min-width:160px;">Start Quiz</button>
+  </form>
+  <a href="{% url 'quiz:home' %}" style="display:block;margin-top:1rem;font-size:.9rem;">← Back to levels</a>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "quiz/base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:2rem auto;">
+  <h2 style="margin-bottom:1.5rem;color:#cba6f7;">Create Account</h2>
+  {% if form.errors %}
+    <div class="alert alert-error">Please fix the errors below.</div>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-group">
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<p style="color:#f38ba8;font-size:.85rem;margin-top:.3rem;">{{ field.errors|join:", " }}</p>{% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:.5rem;">Register</button>
+  </form>
+  <p style="margin-top:1rem;font-size:.9rem;">Already have an account? <a href="{% url 'quiz:login' %}">Login</a></p>
+</div>
+{% endblock %}

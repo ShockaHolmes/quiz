@@ -1,0 +1,30 @@
+{% extends "quiz/base.html" %}
+{% block title %}Question {{ answered|add:1 }} of {{ total }}{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:1rem;">
+  <span style="font-size:.9rem;color:#a6adc8;">Level {{ session.level }} &nbsp;·&nbsp; Question {{ answered|add:1 }} / {{ total }}</span>
+  <div class="progress-bar-wrap" style="margin-top:.5rem;">
+    <div class="progress-bar-fill" style="width:{{ progress_pct }}%;"></div>
+  </div>
+</div>
+
+<div class="card">
+  <p style="font-size:1.1rem;font-weight:600;margin-bottom:1.75rem;">{{ question.text }}</p>
+
+  <form method="post" action="{% url 'quiz:answer' session.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="question_id" value="{{ question.pk }}">
+    <div style="display:flex;flex-direction:column;gap:.75rem;">
+      {% for option in question.options %}
+        <label style="display:flex;align-items:center;gap:.75rem;background:#45475a;padding:.85rem 1rem;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:border-color .15s;">
+          <input type="radio" name="selected_index" value="{{ forloop.counter0 }}" required style="width:auto;accent-color:#cba6f7;">
+          <span>{{ option }}</span>
+        </label>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary" style="margin-top:1.5rem;min-width:140px;">Submit Answer</button>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "quiz/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:.4rem;">Welcome, {{ user.username }}!</h1>
+<p style="color:#a6adc8;margin-bottom:2rem;">Your highest unlocked level: <strong style="color:#cba6f7;">{{ progress.highest_level }}</strong></p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;">
+  {% for level in levels %}
+    {% if level <= progress.highest_level %}
+      <a href="{% url 'quiz:start_session' level %}" style="text-decoration:none;">
+        <div class="card" style="text-align:center;cursor:pointer;border:2px solid #cba6f7;">
+          <div style="font-size:2rem;">🐍</div>
+          <div style="font-size:1.1rem;font-weight:700;margin-top:.5rem;">Level {{ level }}</div>
+          <div style="font-size:.8rem;color:#a6adc8;margin-top:.25rem;">
+            {% if level == 1 %}Basics
+            {% elif level == 2 %}Control Flow
+            {% elif level == 3 %}Intermediate
+            {% elif level == 4 %}Advanced
+            {% else %}Expert{% endif %}
+          </div>
+        </div>
+      </a>
+    {% else %}
+      <div class="card" style="text-align:center;opacity:.45;border:2px solid #45475a;">
+        <div style="font-size:2rem;">🔒</div>
+        <div style="font-size:1.1rem;font-weight:700;margin-top:.5rem;">Level {{ level }}</div>
+        <div style="font-size:.8rem;color:#585b70;margin-top:.25rem;">Locked</div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<p style="margin-top:1.5rem;font-size:.85rem;color:#585b70;">Score ≥ 60 % to unlock the next level.</p>
+{% endblock %}

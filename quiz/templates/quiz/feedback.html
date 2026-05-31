@@ -1,0 +1,40 @@
+{% extends "quiz/base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+
+<div class="card" style="max-width:600px;margin:2rem auto;">
+  {% if answer.is_correct %}
+    <div style="font-size:2rem;margin-bottom:.5rem;">✅</div>
+    <h2 style="color:#a6e3a1;margin-bottom:1rem;">Correct!</h2>
+  {% else %}
+    <div style="font-size:2rem;margin-bottom:.5rem;">❌</div>
+    <h2 style="color:#f38ba8;margin-bottom:1rem;">Incorrect</h2>
+  {% endif %}
+
+  <p style="font-weight:600;margin-bottom:1rem;">{{ question.text }}</p>
+
+  <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem;">
+    {% for option in question.options %}
+      <div style="
+        padding:.75rem 1rem;
+        border-radius:8px;
+        border:2px solid
+          {% if forloop.counter0 == question.correct_index %}#a6e3a1
+          {% elif forloop.counter0 == answer.selected_index and not answer.is_correct %}#f38ba8
+          {% else %}#45475a{% endif %};
+        background:#45475a;">
+        {{ option }}
+        {% if forloop.counter0 == question.correct_index %} <span style="color:#a6e3a1;font-size:.8rem;"> ← correct</span>{% endif %}
+        {% if forloop.counter0 == answer.selected_index and not answer.is_correct %} <span style="color:#f38ba8;font-size:.8rem;"> ← your answer</span>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if next_q %}
+    <a href="{% url 'quiz:question' session.pk %}" class="btn btn-primary">Next Question →</a>
+  {% else %}
+    <a href="{% url 'quiz:results' session.pk %}" class="btn btn-success">See Results</a>
+  {% endif %}
+</div>
+
+{% endblock %}

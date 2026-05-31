@@ -1,0 +1,51 @@
+{% extends "quiz/base.html" %}
+{% block title %}Results – Level {{ session.level }}{% endblock %}
+{% block content %}
+
+<div class="card" style="max-width:600px;margin:2rem auto;text-align:center;">
+  <h2 style="color:#cba6f7;margin-bottom:.5rem;">Level {{ session.level }} Complete!</h2>
+  <div style="font-size:3rem;font-weight:800;margin:.5rem 0;
+    color:{% if pct >= 60 %}#a6e3a1{% else %}#f38ba8{% endif %};">
+    {{ session.score }} / {{ total }}
+  </div>
+  <div style="font-size:1.1rem;color:#a6adc8;margin-bottom:1.5rem;">{{ pct }}%</div>
+
+  {% if pct >= 60 %}
+    <p style="color:#a6e3a1;margin-bottom:1rem;">🎉 Well done! Next level unlocked (or already at max).</p>
+  {% else %}
+    <p style="color:#f38ba8;margin-bottom:1rem;">Keep practising — you need 60 % to unlock the next level.</p>
+  {% endif %}
+
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;">
+    <a href="{% url 'quiz:start_session' session.level %}" class="btn btn-primary">Retry Level {{ session.level }}</a>
+    <a href="{% url 'quiz:home' %}" class="btn btn-secondary">Back to Levels</a>
+  </div>
+</div>
+
+<div class="card" style="max-width:600px;margin:0 auto;">
+  <h3 style="margin-bottom:1rem;">Review</h3>
+  {% for ans in answers %}
+    <div style="margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid #45475a;">
+      <p style="font-weight:600;margin-bottom:.4rem;">{{ forloop.counter }}. {{ ans.question.text }}</p>
+      <p style="font-size:.9rem;">
+        Your answer:
+        <span style="color:{% if ans.is_correct %}#a6e3a1{% else %}#f38ba8{% endif %};">
+          {{ ans.question.options|slice:ans.selected_index|last }}{{ ans.question.options.ans_selected_index }}
+          {% with ans.question.options as opts %}
+            {% for opt in opts %}{% if forloop.counter0 == ans.selected_index %}<strong>{{ opt }}</strong>{% endif %}{% endfor %}
+          {% endwith %}
+        </span>
+      </p>
+      {% if not ans.is_correct %}
+        <p style="font-size:.9rem;color:#a6adc8;">
+          Correct answer:
+          {% with ans.question.options as opts %}
+            {% for opt in opts %}{% if forloop.counter0 == ans.question.correct_index %}<strong style="color:#a6e3a1;">{{ opt }}</strong>{% endif %}{% endfor %}
+          {% endwith %}
+        </p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}
